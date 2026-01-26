@@ -613,3 +613,26 @@ html body #main-outlet {
 .title-voting {
   padding-left: 14px;
 }
+/* Hide avatar images but keep the links */
+.topic-list .posters img.avatar {
+  display: none;
+}
+
+/* Show username as text using the data-user-card attribute */
+.topic-list .posters a.latest.single::after {
+  content: attr(data-user-card);
+  display: block;
+  font-size: 14px;
+  text-align: center;
+  color: white; /* Since you wanted white text */
+}
+
+/* Hide other posters, only show the original poster */
+.topic-list .posters a:not(.latest) {
+  display: none;
+}
+
+/* Center align the poster column */
+.topic-list .posters {
+  text-align: center;
+}
